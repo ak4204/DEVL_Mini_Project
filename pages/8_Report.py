@@ -1,3 +1,4 @@
+from utils.ui import apply_custom_theme, render_page_header
 """Page 8: Auto-Generated Defect-Hotspot Report (.md & .pdf export)."""
 
 from __future__ import annotations
@@ -13,7 +14,7 @@ from analysis.associations import rank_associations
 from etl.features import compute_weighted_defect_rate
 from utils.data_access import load_table, render_demo_banner, render_sidebar_filters
 
-st.title("📄 Defect-Hotspot Report")
+render_page_header('Report', 'Quality telemetry and statistical root-cause exploration.', '??')
 render_demo_banner()
 
 df_all = load_table("batch_analysis")
@@ -170,3 +171,4 @@ with col_dl2:
 
 st.divider()
 st.markdown(report_md)
+

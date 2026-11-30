@@ -8,8 +8,14 @@ import plotly.graph_objects as go
 import streamlit as st
 
 from utils.data_access import load_table, render_demo_banner, render_sidebar_filters
+from utils.ui import apply_custom_theme, render_page_header
 
-st.title("📊 Quality Overview")
+apply_custom_theme()
+render_page_header(
+    title="Executive Quality Overview",
+    subtitle="Real-time plant defect monitoring, production volume, and target variance across all facilities.",
+    icon="📊",
+)
 render_demo_banner()
 
 df_all = load_table("batch_analysis")
@@ -70,28 +76,37 @@ fig_trend.add_trace(
         y=weekly["defect_rate"],
         mode="lines+markers",
         name="Weekly Weighted Defect Rate",
-        line=dict(color="#1f77b4", width=2.5),
+        line=dict(color="#6366f1", width=3, shape="spline"),
+        marker=dict(size=7, color="#818cf8", line=dict(width=2, color="#ffffff")),
+        fill="tozeroy",
+        fillcolor="rgba(99, 102, 241, 0.08)",
         customdata=weekly[["total_defects", "total_units", "n_batches"]],
         hovertemplate=(
-            "Week: %{x|%Y-%m-%d}<br>"
-            "Defect Rate: %{y:.2%}<br>"
-            "Defects: %{customdata[0]:,} / %{customdata[1]:,} units<br>"
-            "Batches: %{customdata[2]}<extra></extra>"
+            "<b>Week:</b> %{x|%Y-%m-%d}<br>"
+            "<b>Defect Rate:</b> %{y:.2%}<br>"
+            "<b>Defects:</b> %{customdata[0]:,} / %{customdata[1]:,} units<br>"
+            "<b>Batches:</b> %{customdata[2]}<extra></extra>"
         ),
     )
 )
 fig_trend.add_hline(
     y=avg_target,
-    line_dash="dash",
-    line_color="#d62728",
-    annotation_text=f"Avg Target ({avg_target:.2%})",
+    line_dash="dot",
+    line_color="#ef4444",
+    line_width=2,
+    annotation_text=f"Quality Ceiling ({avg_target:.2%})",
+    annotation_position="bottom right",
+    annotation_font=dict(color="#f87171"),
 )
 fig_trend.update_layout(
-    title="Weekly Weighted Defect Rate Trend",
-    xaxis_title="Week",
-    yaxis_title="Defect Rate",
-    yaxis_tickformat=".1%",
-    height=400,
+    title=dict(text="<b>Weekly Defect Rate Trajectory</b>", font=dict(size=16, color="#f8fafc")),
+    template="plotly_dark",
+    paper_bgcolor="rgba(0,0,0,0)",
+    plot_bgcolor="rgba(0,0,0,0)",
+    xaxis=dict(showgrid=True, gridcolor="rgba(255,255,255,0.06)", title="Production Week"),
+    yaxis=dict(showgrid=True, gridcolor="rgba(255,255,255,0.06)", tickformat=".1%", title="Defect Rate"),
+    height=380,
+    margin=dict(l=20, r=20, t=40, b=20),
 )
 st.plotly_chart(fig_trend, use_container_width=True)
 
@@ -108,8 +123,17 @@ with col_l:
         y="batches",
         color="inspection_label",
         barmode="group",
-        title="Inspection Outcomes by Product",
-        color_discrete_map={"PASS": "#2ca02c", "REWORK": "#ff7f0e", "FAIL": "#d62728"},
+        title="<b>Inspection Outcomes by Product</b>",
+        color_discrete_map={"PASS": "#22c55e", "REWORK": "#f59e0b", "FAIL": "#ef4444"},
+    )
+    fig_out.update_layout(
+        template="plotly_dark",
+        paper_bgcolor="rgba(0,0,0,0)",
+        plot_bgcolor="rgba(0,0,0,0)",
+        xaxis=dict(showgrid=False),
+        yaxis=dict(gridcolor="rgba(255,255,255,0.06)"),
+        legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1),
+        margin=dict(l=10, r=10, t=40, b=10),
     )
     st.plotly_chart(fig_out, use_container_width=True)
 
@@ -130,8 +154,17 @@ with col_r:
         x="product",
         y="defect_rate",
         text=by_prod["defect_rate"].map(lambda v: f"{v:.2%}"),
-        title="Weighted Defect Rate by Product",
-        color="product",
+        title="<b>Defect Rate vs Product</b>",
+        color="defect_rate",
+        color_continuous_scale="Purples",
     )
-    fig_prod.update_layout(yaxis_tickformat=".1%", showlegend=False)
+    fig_prod.update_layout(
+        template="plotly_dark",
+        paper_bgcolor="rgba(0,0,0,0)",
+        plot_bgcolor="rgba(0,0,0,0)",
+        yaxis=dict(tickformat=".1%", gridcolor="rgba(255,255,255,0.06)"),
+        xaxis=dict(showgrid=False),
+        showlegend=False,
+        margin=dict(l=10, r=10, t=40, b=10),
+    )
     st.plotly_chart(fig_prod, use_container_width=True)

@@ -1,3 +1,4 @@
+from utils.ui import apply_custom_theme, render_page_header
 """Page 2: Data Quality — validation summary, quarantine rows, sensor gaps, ETL log."""
 
 from __future__ import annotations
@@ -7,7 +8,7 @@ import streamlit as st
 
 from utils.data_access import load_table, render_demo_banner
 
-st.title("🛡️ Data Quality & Validation")
+render_page_header('Data Quality', 'Quality telemetry and statistical root-cause exploration.', '???')
 render_demo_banner()
 
 val_sum = load_table("validation_summary")
@@ -75,3 +76,4 @@ if etl_log.empty:
     st.info("No ETL run log entries found.")
 else:
     st.dataframe(etl_log, use_container_width=True, hide_index=True)
+

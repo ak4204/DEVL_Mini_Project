@@ -1,3 +1,4 @@
+from utils.ui import apply_custom_theme, render_page_header
 """Page 7: Architecture, Health, Data Lineage & Read-Only SQL Explorer."""
 
 from __future__ import annotations
@@ -14,7 +15,7 @@ from utils.data_access import (
     render_demo_banner,
 )
 
-st.title("🏛️ Architecture, Health & Data Lineage")
+render_page_header('Architecture Lineage', 'Quality telemetry and statistical root-cause exploration.', '???')
 health = render_demo_banner()
 
 # /health indicator panel
@@ -143,3 +144,4 @@ st.divider()
 st.subheader("PostgreSQL View Definitions")
 for ddl in POSTGRES_VIEWS_SQL:
     st.code(ddl.strip(), language="sql")
+

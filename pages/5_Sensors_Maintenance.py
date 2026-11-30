@@ -1,3 +1,4 @@
+from utils.ui import apply_custom_theme, render_page_header
 """Page 5: Sensors & Maintenance — rolling sensor trends, maintenance bands, sensor gaps."""
 
 from __future__ import annotations
@@ -10,7 +11,7 @@ import streamlit as st
 from etl.features import compute_weighted_defect_rate
 from utils.data_access import load_table, render_demo_banner, render_sidebar_filters
 
-st.title("🔧 Sensors & Maintenance")
+render_page_header('Sensors Maintenance', 'Quality telemetry and statistical root-cause exploration.', '??')
 render_demo_banner()
 
 df_all = load_table("batch_analysis")
@@ -120,3 +121,4 @@ if sensor_gaps.empty:
     st.success("No sensor gaps recorded.")
 else:
     st.dataframe(sensor_gaps, use_container_width=True, hide_index=True)
+

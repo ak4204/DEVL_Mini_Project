@@ -1,3 +1,4 @@
+from utils.ui import apply_custom_theme, render_page_header
 """Page 3: Defect Rates — weighted defect rates with explicit denominators & targets."""
 
 from __future__ import annotations
@@ -9,7 +10,7 @@ import streamlit as st
 from etl.features import compute_weighted_defect_rate
 from utils.data_access import load_table, render_demo_banner, render_sidebar_filters
 
-st.title("📈 Defect Rates (Units-Weighted)")
+render_page_header('Defect Rates', 'Quality telemetry and statistical root-cause exploration.', '??')
 render_demo_banner()
 
 df_all = load_table("batch_analysis")
@@ -130,3 +131,4 @@ with tabs[4]:
     fig.update_layout(yaxis_tickformat=".1%")
     st.plotly_chart(fig, use_container_width=True)
     st.dataframe(t_week, use_container_width=True, hide_index=True)
+

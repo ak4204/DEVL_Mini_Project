@@ -1,3 +1,4 @@
+from utils.ui import apply_custom_theme, render_page_header
 """Page 6: Ranked Associations — statistical ranking, GLM confounding check, evidence CSV."""
 
 from __future__ import annotations
@@ -8,7 +9,7 @@ import streamlit as st
 from analysis.associations import rank_associations
 from utils.data_access import load_table, render_demo_banner, render_sidebar_filters
 
-st.title("🔬 Ranked Associations & Traceable Evidence")
+render_page_header('Ranked Associations', 'Quality telemetry and statistical root-cause exploration.', '??')
 render_demo_banner()
 
 st.info(
@@ -114,3 +115,4 @@ st.download_button(
 )
 
 st.dataframe(evidence_df, use_container_width=True, hide_index=True, height=350)
+

@@ -1,3 +1,4 @@
+from utils.ui import apply_custom_theme, render_page_header
 """Page 4: Hotspots — Machine x Shift weighted heatmap & top-10 combos with min-sample guard."""
 
 from __future__ import annotations
@@ -9,7 +10,7 @@ import streamlit as st
 from etl.features import compute_weighted_defect_rate
 from utils.data_access import load_table, render_demo_banner, render_sidebar_filters
 
-st.title("🔥 Defect Hotspots")
+render_page_header('Hotspots', 'Quality telemetry and statistical root-cause exploration.', '??')
 render_demo_banner()
 
 df_all = load_table("batch_analysis")
@@ -82,3 +83,4 @@ if combos_guarded.empty:
     st.info(f"No combinations meet the minimum threshold of {min_units} units.")
 else:
     st.dataframe(combos_guarded, use_container_width=True, hide_index=True)
+

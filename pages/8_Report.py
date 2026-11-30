@@ -1,7 +1,5 @@
 ﻿from __future__ import annotations
-from utils.ui import apply_custom_theme, render_page_header
 """Page 8: Auto-Generated Defect-Hotspot Report (.md & .pdf export)."""
-
 
 import datetime
 from typing import List
@@ -13,8 +11,13 @@ from fpdf import FPDF
 from analysis.associations import rank_associations
 from etl.features import compute_weighted_defect_rate
 from utils.data_access import load_table, render_demo_banner, render_sidebar_filters
+from utils.ui import apply_custom_theme, render_page_header
 
-render_page_header('', '')
+apply_custom_theme()
+render_page_header(
+    title="Auto-Generated Report",
+    subtitle="Downloadable defect hotspot report in Markdown and PDF formats.",
+)
 render_demo_banner()
 
 df_all = load_table("batch_analysis")
@@ -45,15 +48,9 @@ assoc_df = (
     if len(df) == len(df_all)
     else rank_associations(df, min_units=500)
 )
-by_machine = compute_weighted_defect_rate(df, "machine_id").sort_values(
-    "defect_rate", ascending=False
-)
-by_shift = compute_weighted_defect_rate(df, "shift").sort_values(
-    "defect_rate", ascending=False
-)
-by_lot = compute_weighted_defect_rate(df, "material_lot").sort_values(
-    "defect_rate", ascending=False
-)
+by_machine = compute_weighted_defect_rate(df, "machine_id").sort_values("defect_rate", ascending=False)
+by_shift = compute_weighted_defect_rate(df, "shift").sort_values("defect_rate", ascending=False)
+by_lot = compute_weighted_defect_rate(df, "material_lot").sort_values("defect_rate", ascending=False)
 
 
 def _build_markdown_report() -> str:
@@ -80,23 +77,21 @@ def _build_markdown_report() -> str:
                 f"{r['ci']} | {r['adj_p']:.2e} | {adj_or_str} | {r['evidence_strength']} |"
             )
 
-    lines.extend(
-        [
-            "",
-            "## 3. Summary by Machine, Shift, and Material Lot",
-            f"- **Highest-defect Machine:** {by_machine.iloc[0]['machine_id']} "
-            f"({by_machine.iloc[0]['defect_rate']:.2%}, "
-            f"{int(by_machine.iloc[0]['total_defects']):,}/{int(by_machine.iloc[0]['total_units']):,} units)",
-            f"- **Highest-defect Shift:** {by_shift.iloc[0]['shift']} "
-            f"({by_shift.iloc[0]['defect_rate']:.2%}, "
-            f"{int(by_shift.iloc[0]['total_defects']):,}/{int(by_shift.iloc[0]['total_units']):,} units)",
-            f"- **Highest-defect Material Lot:** {by_lot.iloc[0]['material_lot']} "
-            f"({by_lot.iloc[0]['defect_rate']:.2%}, "
-            f"{int(by_lot.iloc[0]['total_defects']):,}/{int(by_lot.iloc[0]['total_units']):,} units)",
-            "",
-            "## 4. Data Quality Summary",
-        ]
-    )
+    lines.extend([
+        "",
+        "## 3. Summary by Machine, Shift, and Material Lot",
+        f"- **Highest-defect Machine:** {by_machine.iloc[0]['machine_id']} "
+        f"({by_machine.iloc[0]['defect_rate']:.2%}, "
+        f"{int(by_machine.iloc[0]['total_defects']):,}/{int(by_machine.iloc[0]['total_units']):,} units)",
+        f"- **Highest-defect Shift:** {by_shift.iloc[0]['shift']} "
+        f"({by_shift.iloc[0]['defect_rate']:.2%}, "
+        f"{int(by_shift.iloc[0]['total_defects']):,}/{int(by_shift.iloc[0]['total_units']):,} units)",
+        f"- **Highest-defect Material Lot:** {by_lot.iloc[0]['material_lot']} "
+        f"({by_lot.iloc[0]['defect_rate']:.2%}, "
+        f"{int(by_lot.iloc[0]['total_defects']):,}/{int(by_lot.iloc[0]['total_units']):,} units)",
+        "",
+        "## 4. Data Quality Summary",
+    ])
     if not val_sum.empty:
         for _, v in val_sum.iterrows():
             lines.append(
@@ -104,20 +99,18 @@ def _build_markdown_report() -> str:
                 f"({int(v['issues_found'])} issues across {int(v['records_checked']):,} records)"
             )
 
-    lines.extend(
-        [
-            "",
-            "## 5. Recommendations for Controlled Investigation",
-            "1. Audit calibration, thermal stability, and vibration damping on **M03**.",
-            "2. Review **Night shift** operating procedures, ambient temperature control, and staffing.",
-            "3. Inspect **LOT-002** (SupplierBeta, Grade C) incoming moisture and hardness tolerances.",
-            "4. Enforce preventive maintenance intervals before machines exceed **30 days** since service.",
-            "",
-            "## 6. Methodological Caveats",
-            "- **Association != Causation:** All ranked patterns are observed statistical associations, not proven root causes.",
-            "- **Synthetic Data:** Dataset was simulated with planted signals and realistic noise for analytical validation.",
-        ]
-    )
+    lines.extend([
+        "",
+        "## 5. Recommendations for Controlled Investigation",
+        "1. Audit calibration, thermal stability, and vibration damping on **M03**.",
+        "2. Review **Night shift** operating procedures, ambient temperature control, and staffing.",
+        "3. Inspect **LOT-002** (SupplierBeta, Grade C) incoming moisture and hardness tolerances.",
+        "4. Enforce preventive maintenance intervals before machines exceed **30 days** since service.",
+        "",
+        "## 6. Methodological Caveats",
+        "- **Association != Causation:** All ranked patterns are observed statistical associations, not proven root causes.",
+        "- **Synthetic Data:** Dataset was simulated with planted signals and realistic noise for analytical validation.",
+    ])
     return "\n".join(lines)
 
 
@@ -156,14 +149,14 @@ report_md = _build_markdown_report()
 col_dl1, col_dl2, _ = st.columns([1, 1, 3])
 with col_dl1:
     st.download_button(
-        "â¬‡ï¸ Download Report (.md)",
+        "Download Report (.md)",
         data=report_md.encode("utf-8"),
         file_name="defect_hotspot_report.md",
         mime="text/markdown",
     )
 with col_dl2:
     st.download_button(
-        "â¬‡ï¸ Download Report (.pdf)",
+        "Download Report (.pdf)",
         data=_build_pdf_bytes(report_md),
         file_name="defect_hotspot_report.pdf",
         mime="application/pdf",
@@ -171,5 +164,3 @@ with col_dl2:
 
 st.divider()
 st.markdown(report_md)
-
-

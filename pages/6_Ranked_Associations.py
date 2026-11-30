@@ -1,23 +1,24 @@
 ﻿from __future__ import annotations
-from utils.ui import apply_custom_theme, render_page_header
-"""Page 6: Ranked Associations — statistical ranking, GLM confounding check, evidence CSV."""
-
+"""Page 6: Ranked Associations - statistical ranking, GLM confounding check, evidence CSV."""
 
 import pandas as pd
 import streamlit as st
 
 from analysis.associations import rank_associations
 from utils.data_access import load_table, render_demo_banner, render_sidebar_filters
+from utils.ui import apply_custom_theme, render_page_header
 
-render_page_header('', '')
+apply_custom_theme()
+render_page_header(
+    title="Ranked Associations",
+    subtitle="Statistically ranked defect associations via binomial GLM with BH FDR correction.",
+)
 render_demo_banner()
 
 st.info(
-    "**Important Statistical Caveat — Observed Association vs. Proven Cause:** "
-    "The patterns below reflect observed statistical associations in historical batch data "
-    "(including binomial GLM adjustment for confounding such as M03 running hotter). "
-    "They are **not proven root causes** and require controlled engineering investigation before acting.",
-    
+    "**Statistical Caveat:** The patterns below reflect observed associations in historical batch data "
+    "(binomial GLM adjustment for confounding). They are **not proven root causes** and require "
+    "controlled engineering investigation before acting."
 )
 
 df_all = load_table("batch_analysis")
@@ -42,21 +43,9 @@ if assoc_df.empty:
     st.stop()
 
 display_cols = [
-    c
-    for c in [
-        "rank",
-        "pattern_id",
-        "factor",
-        "level",
-        "rate",
-        "units",
-        "batches",
-        "rate_ratio",
-        "ci",
-        "adj_p",
-        "adjusted_or",
-        "evidence_strength",
-        "caveat",
+    c for c in [
+        "rank", "pattern_id", "factor", "level", "rate", "units", "batches",
+        "rate_ratio", "ci", "adj_p", "adjusted_or", "evidence_strength", "caveat",
     ]
     if c in assoc_df.columns
 ]
@@ -74,23 +63,11 @@ factor_col = str(sel_row["factor"])
 level_val = str(sel_row["level"])
 
 ev_cols = [
-    c
-    for c in [
-        "batch_id",
-        "product",
-        "machine_id",
-        "shift",
-        "material_lot",
-        "start_time",
-        "units_produced",
-        "defect_count",
-        "defect_rate",
-        "avg_temperature_C",
-        "avg_vibration_mm_s",
-        "time_since_last_maintenance",
-        "maintenance_band",
-        "temp_band",
-        "vibration_spike",
+    c for c in [
+        "batch_id", "product", "machine_id", "shift", "material_lot", "start_time",
+        "units_produced", "defect_count", "defect_rate", "avg_temperature_C",
+        "avg_vibration_mm_s", "time_since_last_maintenance", "maintenance_band",
+        "temp_band", "vibration_spike",
     ]
     if c in df.columns
 ]
@@ -105,12 +82,10 @@ st.caption(
 )
 
 st.download_button(
-    label="â¬‡ï¸ Download evidence CSV",
+    label="Download Evidence CSV",
     data=evidence_df.to_csv(index=False).encode("utf-8"),
     file_name=f"{sel_pattern}.csv",
     mime="text/csv",
 )
 
 st.dataframe(evidence_df, use_container_width=True, hide_index=True, height=350)
-
-

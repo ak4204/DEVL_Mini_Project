@@ -1,6 +1,5 @@
 ﻿from __future__ import annotations
-"""Page 1: Overview — KPI cards, weekly defect trend, and inspection outcomes."""
-
+"""Page 1: Overview - KPI cards, weekly defect trend, and inspection outcomes."""
 
 import pandas as pd
 import plotly.express as px
@@ -14,7 +13,6 @@ apply_custom_theme()
 render_page_header(
     title="Executive Quality Overview",
     subtitle="Real-time plant defect monitoring, production volume, and target variance across all facilities.",
-    
 )
 render_demo_banner()
 
@@ -76,10 +74,10 @@ fig_trend.add_trace(
         y=weekly["defect_rate"],
         mode="lines+markers",
         name="Weekly Weighted Defect Rate",
-        line=dict(color="#6366f1", width=3, shape="spline"),
-        marker=dict(size=7, color="#818cf8", line=dict(width=2, color="#ffffff")),
+        line=dict(color="#00ed64", width=3, shape="spline"),
+        marker=dict(size=7, color="#00ed64", line=dict(width=2, color="#001e2b")),
         fill="tozeroy",
-        fillcolor="rgba(99, 102, 241, 0.08)",
+        fillcolor="rgba(0, 237, 100, 0.07)",
         customdata=weekly[["total_defects", "total_units", "n_batches"]],
         hovertemplate=(
             "<b>Week:</b> %{x|%Y-%m-%d}<br>"
@@ -99,12 +97,12 @@ fig_trend.add_hline(
     annotation_font=dict(color="#f87171"),
 )
 fig_trend.update_layout(
-    title=dict(text="<b>Weekly Defect Rate Trajectory</b>", font=dict(size=16, color="#f8fafc")),
+    title=dict(text="<b>Weekly Defect Rate Trajectory</b>", font=dict(size=16, color="#ffffff")),
     template="plotly_dark",
     paper_bgcolor="rgba(0,0,0,0)",
-    plot_bgcolor="rgba(0,0,0,0)",
-    xaxis=dict(showgrid=True, gridcolor="rgba(255,255,255,0.06)", title="Production Week"),
-    yaxis=dict(showgrid=True, gridcolor="rgba(255,255,255,0.06)", tickformat=".1%", title="Defect Rate"),
+    plot_bgcolor="rgba(0,20,30,0.5)",
+    xaxis=dict(showgrid=True, gridcolor="rgba(0,237,100,0.08)", title="Production Week"),
+    yaxis=dict(showgrid=True, gridcolor="rgba(0,237,100,0.08)", tickformat=".1%", title="Defect Rate"),
     height=380,
     margin=dict(l=20, r=20, t=40, b=20),
 )
@@ -124,14 +122,14 @@ with col_l:
         color="inspection_label",
         barmode="group",
         title="<b>Inspection Outcomes by Product</b>",
-        color_discrete_map={"PASS": "#22c55e", "REWORK": "#f59e0b", "FAIL": "#ef4444"},
+        color_discrete_map={"PASS": "#00ed64", "REWORK": "#f59e0b", "FAIL": "#ef4444"},
     )
     fig_out.update_layout(
         template="plotly_dark",
         paper_bgcolor="rgba(0,0,0,0)",
-        plot_bgcolor="rgba(0,0,0,0)",
+        plot_bgcolor="rgba(0,20,30,0.5)",
         xaxis=dict(showgrid=False),
-        yaxis=dict(gridcolor="rgba(255,255,255,0.06)"),
+        yaxis=dict(gridcolor="rgba(0,237,100,0.08)"),
         legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1),
         margin=dict(l=10, r=10, t=40, b=10),
     )
@@ -156,16 +154,15 @@ with col_r:
         text=by_prod["defect_rate"].map(lambda v: f"{v:.2%}"),
         title="<b>Defect Rate vs Product</b>",
         color="defect_rate",
-        color_continuous_scale="Purples",
+        color_continuous_scale=[[0, "#023430"], [0.5, "#00a845"], [1, "#00ed64"]],
     )
     fig_prod.update_layout(
         template="plotly_dark",
         paper_bgcolor="rgba(0,0,0,0)",
-        plot_bgcolor="rgba(0,0,0,0)",
-        yaxis=dict(tickformat=".1%", gridcolor="rgba(255,255,255,0.06)"),
+        plot_bgcolor="rgba(0,20,30,0.5)",
+        yaxis=dict(tickformat=".1%", gridcolor="rgba(0,237,100,0.08)"),
         xaxis=dict(showgrid=False),
         showlegend=False,
         margin=dict(l=10, r=10, t=40, b=10),
     )
     st.plotly_chart(fig_prod, use_container_width=True)
-

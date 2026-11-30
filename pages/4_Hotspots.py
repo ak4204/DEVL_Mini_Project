@@ -1,7 +1,5 @@
 ﻿from __future__ import annotations
-from utils.ui import apply_custom_theme, render_page_header
-"""Page 4: Hotspots — Machine x Shift weighted heatmap & top-10 combos with min-sample guard."""
-
+"""Page 4: Hotspots - Machine x Shift weighted heatmap & top-10 combos with min-sample guard."""
 
 import pandas as pd
 import plotly.graph_objects as go
@@ -9,8 +7,13 @@ import streamlit as st
 
 from etl.features import compute_weighted_defect_rate
 from utils.data_access import load_table, render_demo_banner, render_sidebar_filters
+from utils.ui import apply_custom_theme, render_page_header
 
-render_page_header('', '')
+apply_custom_theme()
+render_page_header(
+    title="Defect Hotspots",
+    subtitle="Machine x Shift weighted heatmap and top-10 worst combinations with sample-size guard.",
+)
 render_demo_banner()
 
 df_all = load_table("batch_analysis")
@@ -25,10 +28,7 @@ if df.empty:
 
 min_units = st.slider(
     "Minimum units threshold (sample-size guard)",
-    min_value=100,
-    max_value=2000,
-    value=400,
-    step=100,
+    min_value=100, max_value=2000, value=400, step=100,
 )
 
 # Machine x Shift weighted heatmap
@@ -45,7 +45,7 @@ for m in masked_rate.index:
     for s in masked_rate.columns:
         r = masked_rate.loc[m, s]
         u = pivot_units.loc[m, s] if m in pivot_units.index and s in pivot_units.columns else 0
-        if pd.isna(r) if "pd" in globals() else (r != r):
+        if pd.isna(r):
             row_txt.append(f"Low N ({int(u) if u == u else 0})")
         else:
             row_txt.append(f"{r:.2%}<br>({int(u):,} u)")
@@ -58,20 +58,23 @@ fig_hm = go.Figure(
         y=list(masked_rate.index),
         text=text_grid,
         texttemplate="%{text}",
-        colorscale="YlOrRd",
+        colorscale=[[0, "#023430"], [0.4, "#00a845"], [0.7, "#00ed64"], [1, "#ef4444"]],
         colorbar=dict(title="Defect Rate", tickformat=".1%"),
     )
 )
 fig_hm.update_layout(
-    title=f"Machine Ã— Shift Weighted Defect Rate (min_units â‰¥ {min_units})",
+    title=f"Machine x Shift Weighted Defect Rate (min_units >= {min_units})",
     xaxis_title="Shift",
     yaxis_title="Machine",
     height=420,
+    template="plotly_dark",
+    paper_bgcolor="rgba(0,0,0,0)",
+    plot_bgcolor="rgba(0,20,30,0.5)",
 )
 st.plotly_chart(fig_hm, use_container_width=True)
 
 st.divider()
-st.subheader("Top-10 Hotspot Combinations (Machine Ã— Shift Ã— Material Lot)")
+st.subheader("Top-10 Hotspot Combinations (Machine x Shift x Material Lot)")
 combos = compute_weighted_defect_rate(df, ["machine_id", "shift", "material_lot"])
 combos_guarded = (
     combos[combos["total_units"] >= min_units]
@@ -83,5 +86,3 @@ if combos_guarded.empty:
     st.info(f"No combinations meet the minimum threshold of {min_units} units.")
 else:
     st.dataframe(combos_guarded, use_container_width=True, hide_index=True)
-
-

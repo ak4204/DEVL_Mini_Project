@@ -1,14 +1,17 @@
 ﻿from __future__ import annotations
-from utils.ui import apply_custom_theme, render_page_header
-"""Page 2: Data Quality — validation summary, quarantine rows, sensor gaps, ETL log."""
-
+"""Page 2: Data Quality - validation summary, quarantine rows, sensor gaps, ETL log."""
 
 import plotly.express as px
 import streamlit as st
 
 from utils.data_access import load_table, render_demo_banner
+from utils.ui import apply_custom_theme, render_page_header
 
-render_page_header('', '')
+apply_custom_theme()
+render_page_header(
+    title="Data Quality",
+    subtitle="Validation results, quarantined records, sensor gap analysis, and ETL run history.",
+)
 render_demo_banner()
 
 val_sum = load_table("validation_summary")
@@ -42,8 +45,15 @@ with col1:
             orientation="h",
             title="Rejected Rows by Reason Code",
             color="reason_code",
+            color_discrete_sequence=["#00ed64", "#00a845", "#007a30", "#005520", "#003310"],
         )
-        fig_q.update_layout(showlegend=False, height=320)
+        fig_q.update_layout(
+            showlegend=False,
+            height=320,
+            template="plotly_dark",
+            paper_bgcolor="rgba(0,0,0,0)",
+            plot_bgcolor="rgba(0,20,30,0.5)",
+        )
         st.plotly_chart(fig_q, use_container_width=True)
 
 with col2:
@@ -64,7 +74,7 @@ with col2:
         )
 
 st.divider()
-st.subheader("Missing Sensor Periods (Gaps > 1h or >10% Nulls)")
+st.subheader("Missing Sensor Periods (Gaps > 1h or > 10% Nulls)")
 if sensor_gaps.empty:
     st.success("No missing sensor periods detected.")
 else:
@@ -76,5 +86,3 @@ if etl_log.empty:
     st.info("No ETL run log entries found.")
 else:
     st.dataframe(etl_log, use_container_width=True, hide_index=True)
-
-

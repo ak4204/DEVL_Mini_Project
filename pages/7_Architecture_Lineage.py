@@ -1,7 +1,5 @@
 ﻿from __future__ import annotations
-from utils.ui import apply_custom_theme, render_page_header
 """Page 7: Architecture, Health, Data Lineage & Read-Only SQL Explorer."""
-
 
 import pandas as pd
 import streamlit as st
@@ -14,8 +12,13 @@ from utils.data_access import (
     load_table,
     render_demo_banner,
 )
+from utils.ui import apply_custom_theme, render_page_header
 
-render_page_header('', '')
+apply_custom_theme()
+render_page_header(
+    title="Architecture & Data Lineage",
+    subtitle="System health, ETL pipeline lineage, PostgreSQL/MongoDB stats, and read-only SQL explorer.",
+)
 health = render_demo_banner()
 
 # /health indicator panel
@@ -24,7 +27,7 @@ last_etl_time = (
     str(etl_log["finished_at"].iloc[-1]) if not etl_log.empty else "N/A"
 )
 
-st.subheader("System `/health` Indicator")
+st.subheader("System Health Indicator")
 h1, h2, h3, h4 = st.columns(4)
 h1.metric("Postgres", "OK" if health["postgres_ok"] else "FAIL")
 h2.metric("MongoDB", "OK" if health["mongo_ok"] else "FAIL")
@@ -41,13 +44,14 @@ st.graphviz_chart(
     """
     digraph G {
         rankdir=LR;
-        node [shape=box, style="rounded,filled", fillcolor="#eef4ff", fontname="Arial"];
+        node [shape=box, style="rounded,filled", fillcolor="#012237", fontcolor="#ffffff", fontname="Arial", color="#00ed64"];
+        edge [color="#00a845"];
         gen [label="Factory Sources\\n(data/generate.py)"];
-        mongo [label="MongoDB Atlas\\nsensor_readings\\ninspection_notes", fillcolor="#e6ffed"];
-        pg_raw [label="PostgreSQL Tables\\nbatches, inspections,\\nmaintenance_events,\\nmaterial_lots, quality_targets", fillcolor="#fff8e1"];
-        etl [label="Python ETL\\n(python -m etl.run)\\nValidate + Quarantine + Features", fillcolor="#f3e8ff"];
-        pg_out [label="PostgreSQL Analytics\\nbatch_analysis, quarantine,\\nsensor_gaps, etl_run_log + 6 Views", fillcolor="#fff8e1"];
-        app [label="Streamlit Dashboard\\n(Read-Only + Demo Fallback)", fillcolor="#e0f2fe"];
+        mongo [label="MongoDB Atlas\\nsensor_readings\\ninspection_notes", fillcolor="#023430"];
+        pg_raw [label="PostgreSQL Tables\\nbatches, inspections,\\nmaintenance_events,\\nmaterial_lots, quality_targets", fillcolor="#012237"];
+        etl [label="Python ETL\\n(python -m etl.run)\\nValidate + Quarantine + Features", fillcolor="#001a24"];
+        pg_out [label="PostgreSQL Analytics\\nbatch_analysis, quarantine,\\nsensor_gaps, etl_run_log + 6 Views", fillcolor="#012237"];
+        app [label="Streamlit Dashboard\\n(Read-Only + Demo Fallback)", fillcolor="#023430"];
 
         gen -> mongo;
         gen -> pg_raw;
@@ -67,9 +71,7 @@ with col_pg:
     st.subheader("PostgreSQL Table Row Counts")
     pg_counts = get_table_row_counts()
     st.dataframe(
-        pd.DataFrame(
-            [{"table_name": k, "row_count": v} for k, v in pg_counts.items()]
-        ),
+        pd.DataFrame([{"table_name": k, "row_count": v} for k, v in pg_counts.items()]),
         use_container_width=True,
         hide_index=True,
     )
@@ -81,13 +83,13 @@ with col_mg:
     m1.metric("sensor_readings", f"{mg_info['sensor_readings_count']:,}")
     m2.metric("inspection_notes", f"{mg_info['inspection_notes_count']:,}")
 
-    with st.expander("Sample `sensor_readings` document"):
+    with st.expander("Sample sensor_readings document"):
         if mg_info["sensor_samples"]:
             st.json(mg_info["sensor_samples"][0])
         else:
             st.info("No sample documents available.")
 
-    with st.expander("Sample `inspection_notes` document"):
+    with st.expander("Sample inspection_notes document"):
         if mg_info["note_samples"]:
             st.json(mg_info["note_samples"][0])
         else:
@@ -144,5 +146,3 @@ st.divider()
 st.subheader("PostgreSQL View Definitions")
 for ddl in POSTGRES_VIEWS_SQL:
     st.code(ddl.strip(), language="sql")
-
-

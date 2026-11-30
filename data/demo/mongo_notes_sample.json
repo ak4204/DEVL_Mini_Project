@@ -1,0 +1,402 @@
+[
+  {
+    "batch_id":"BATCH-20240101-001",
+    "machine_id":"M05",
+    "inspector_id":"INS-02",
+    "timestamp":"2024-01-01 15:00:00",
+    "inspection_label":"REWORK",
+    "note":"Batch BATCH-20240101-001 on M05 (Morning shift). Moderate defects (14\/251); routed to rework."
+  },
+  {
+    "batch_id":"BATCH-20240102-001",
+    "machine_id":"M01",
+    "inspector_id":"INS-05",
+    "timestamp":"2024-01-02 23:00:00",
+    "inspection_label":"PASS",
+    "note":"Batch BATCH-20240102-001 on M01 (Afternoon shift). Within normal tolerance."
+  },
+  {
+    "batch_id":"BATCH-20240102-002",
+    "machine_id":"M02",
+    "inspector_id":"INS-01",
+    "timestamp":"2024-01-03 05:00:00",
+    "inspection_label":"REWORK",
+    "note":"Batch BATCH-20240102-002 on M02 (Night shift). Elevated mean temperature observed (102.7 C). Moderate defects (21\/284); routed to rework."
+  },
+  {
+    "batch_id":"BATCH-20240102-003",
+    "machine_id":"M03",
+    "inspector_id":"INS-02",
+    "timestamp":"2024-01-03 08:00:00",
+    "inspection_label":"REWORK",
+    "note":"Batch BATCH-20240102-003 on M03 (Night shift). Moderate defects (21\/291); routed to rework."
+  },
+  {
+    "batch_id":"BATCH-20240103-001",
+    "machine_id":"M04",
+    "inspector_id":"INS-01",
+    "timestamp":"2024-01-03 10:00:00",
+    "inspection_label":"REWORK",
+    "note":"Batch BATCH-20240103-001 on M04 (Morning shift). Moderate defects (11\/235); routed to rework."
+  },
+  {
+    "batch_id":"BATCH-20240104-001",
+    "machine_id":"M01",
+    "inspector_id":"INS-04",
+    "timestamp":"2024-01-05 00:00:00",
+    "inspection_label":"REWORK",
+    "note":"Batch BATCH-20240104-001 on M01 (Afternoon shift). Moderate defects (6\/161); routed to rework."
+  },
+  {
+    "batch_id":"BATCH-20240104-002",
+    "machine_id":"M03",
+    "inspector_id":"INS-05",
+    "timestamp":"2024-01-04 23:00:00",
+    "inspection_label":"REWORK",
+    "note":"Batch BATCH-20240104-002 on M03 (Afternoon shift). Material from LOT-002 (SupplierBeta, grade C). Moderate defects (18\/211); routed to rework."
+  },
+  {
+    "batch_id":"BATCH-20240104-003",
+    "machine_id":"M01",
+    "inspector_id":"INS-03",
+    "timestamp":"2024-01-04 13:00:00",
+    "inspection_label":"REWORK",
+    "note":"Batch BATCH-20240104-003 on M01 (Morning shift). Moderate defects (7\/173); routed to rework."
+  },
+  {
+    "batch_id":"BATCH-20240104-004",
+    "machine_id":"M04",
+    "inspector_id":"INS-05",
+    "timestamp":"2024-01-04 15:00:00",
+    "inspection_label":"REWORK",
+    "note":"Batch BATCH-20240104-004 on M04 (Morning shift). Material from LOT-002 (SupplierBeta, grade C). Moderate defects (14\/218); routed to rework."
+  },
+  {
+    "batch_id":"BATCH-20240105-001",
+    "machine_id":"M04",
+    "inspector_id":"INS-01",
+    "timestamp":"2024-01-05 13:00:00",
+    "inspection_label":"PASS",
+    "note":"Batch BATCH-20240105-001 on M04 (Morning shift). Within normal tolerance."
+  },
+  {
+    "batch_id":"BATCH-20240105-002",
+    "machine_id":"M03",
+    "inspector_id":"INS-04",
+    "timestamp":"2024-01-06 03:00:00",
+    "inspection_label":"REWORK",
+    "note":"Batch BATCH-20240105-002 on M03 (Night shift). Elevated mean temperature observed (102.1 C). Higher vibration levels noted (10.2 mm\/s). Moderate defects (13\/161); routed to rework."
+  },
+  {
+    "batch_id":"BATCH-20240105-003",
+    "machine_id":"M02",
+    "inspector_id":"INS-06",
+    "timestamp":"2024-01-06 07:00:00",
+    "inspection_label":"REWORK",
+    "note":"Batch BATCH-20240105-003 on M02 (Night shift). Moderate defects (9\/191); routed to rework."
+  },
+  {
+    "batch_id":"BATCH-20240105-004",
+    "machine_id":"M01",
+    "inspector_id":"INS-01",
+    "timestamp":"2024-01-06 03:00:00",
+    "inspection_label":"REWORK",
+    "note":"Batch BATCH-20240105-004 on M01 (Night shift). Moderate defects (5\/90); routed to rework."
+  },
+  {
+    "batch_id":"BATCH-20240105-005",
+    "machine_id":"M05",
+    "inspector_id":"INS-02",
+    "timestamp":"2024-01-06 04:00:00",
+    "inspection_label":"REWORK",
+    "note":"Batch BATCH-20240105-005 on M05 (Night shift). Moderate defects (11\/242); routed to rework."
+  },
+  {
+    "batch_id":"BATCH-20240106-001",
+    "machine_id":"M04",
+    "inspector_id":"INS-05",
+    "timestamp":"2024-01-07 05:00:00",
+    "inspection_label":"PASS",
+    "note":"Batch BATCH-20240106-001 on M04 (Night shift). Within normal tolerance."
+  },
+  {
+    "batch_id":"BATCH-20240106-002",
+    "machine_id":"M02",
+    "inspector_id":"INS-02",
+    "timestamp":"2024-01-06 15:00:00",
+    "inspection_label":"REWORK",
+    "note":"Batch BATCH-20240106-002 on M02 (Morning shift). Moderate defects (12\/181); routed to rework."
+  },
+  {
+    "batch_id":"BATCH-20240107-001",
+    "machine_id":"M03",
+    "inspector_id":"INS-06",
+    "timestamp":"2024-01-08 04:00:00",
+    "inspection_label":"REWORK",
+    "note":"Batch BATCH-20240107-001 on M03 (Night shift). Elevated mean temperature observed (102.4 C). Moderate defects (16\/197); routed to rework."
+  },
+  {
+    "batch_id":"BATCH-20240107-002",
+    "machine_id":"M04",
+    "inspector_id":"INS-05",
+    "timestamp":"2024-01-07 13:00:00",
+    "inspection_label":"PASS",
+    "note":"Batch BATCH-20240107-002 on M04 (Morning shift). Within normal tolerance."
+  },
+  {
+    "batch_id":"BATCH-20240107-003",
+    "machine_id":"M04",
+    "inspector_id":"INS-03",
+    "timestamp":"2024-01-07 18:00:00",
+    "inspection_label":"REWORK",
+    "note":"Batch BATCH-20240107-003 on M04 (Afternoon shift). Moderate defects (13\/211); routed to rework."
+  },
+  {
+    "batch_id":"BATCH-20240108-001",
+    "machine_id":"M03",
+    "inspector_id":"INS-05",
+    "timestamp":"2024-01-08 18:00:00",
+    "inspection_label":"FAIL",
+    "note":"Batch BATCH-20240108-001 on M03 (Afternoon shift). Elevated mean temperature observed (102.8 C). Higher vibration levels noted (10.4 mm\/s). High defect count (28\/243); escalated for review."
+  },
+  {
+    "batch_id":"BATCH-20240108-002",
+    "machine_id":"M02",
+    "inspector_id":"INS-03",
+    "timestamp":"2024-01-08 18:00:00",
+    "inspection_label":"FAIL",
+    "note":"Batch BATCH-20240108-002 on M02 (Afternoon shift). Material from LOT-002 (SupplierBeta, grade C). High defect count (15\/156); escalated for review."
+  },
+  {
+    "batch_id":"BATCH-20240109-001",
+    "machine_id":"M04",
+    "inspector_id":"INS-04",
+    "timestamp":"2024-01-09 10:00:00",
+    "inspection_label":"REWORK",
+    "note":"Batch BATCH-20240109-001 on M04 (Morning shift). Moderate defects (7\/108); routed to rework."
+  },
+  {
+    "batch_id":"BATCH-20240109-002",
+    "machine_id":"M04",
+    "inspector_id":"INS-04",
+    "timestamp":"2024-01-09 16:00:00",
+    "inspection_label":"REWORK",
+    "note":"Batch BATCH-20240109-002 on M04 (Morning shift). Elevated mean temperature observed (105.2 C). Moderate defects (14\/165); routed to rework."
+  },
+  {
+    "batch_id":"BATCH-20240111-001",
+    "machine_id":"M03",
+    "inspector_id":"INS-03",
+    "timestamp":"2024-01-12 07:00:00",
+    "inspection_label":"REWORK",
+    "note":"Batch BATCH-20240111-001 on M03 (Night shift). Material from LOT-002 (SupplierBeta, grade C). Moderate defects (11\/123); routed to rework."
+  },
+  {
+    "batch_id":"BATCH-20240112-001",
+    "machine_id":"M01",
+    "inspector_id":"INS-01",
+    "timestamp":"2024-01-12 15:00:00",
+    "inspection_label":"REWORK",
+    "note":"Batch BATCH-20240112-001 on M01 (Morning shift). Moderate defects (9\/162); routed to rework."
+  },
+  {
+    "batch_id":"BATCH-20240112-002",
+    "machine_id":"M03",
+    "inspector_id":"INS-05",
+    "timestamp":"2024-01-12 10:00:00",
+    "inspection_label":"FAIL",
+    "note":"Batch BATCH-20240112-002 on M03 (Morning shift). Elevated mean temperature observed (102.1 C). Material from LOT-002 (SupplierBeta, grade C). High defect count (24\/217); escalated for review."
+  },
+  {
+    "batch_id":"BATCH-20240113-001",
+    "machine_id":"M04",
+    "inspector_id":"INS-04",
+    "timestamp":"2024-01-14 02:00:00",
+    "inspection_label":"FAIL",
+    "note":"Batch BATCH-20240113-001 on M04 (Night shift). Material from LOT-002 (SupplierBeta, grade C). High defect count (15\/104); escalated for review."
+  },
+  {
+    "batch_id":"BATCH-20240113-002",
+    "machine_id":"M05",
+    "inspector_id":"INS-06",
+    "timestamp":"2024-01-13 11:00:00",
+    "inspection_label":"REWORK",
+    "note":"Batch BATCH-20240113-002 on M05 (Morning shift). Moderate defects (15\/244); routed to rework."
+  },
+  {
+    "batch_id":"BATCH-20240114-001",
+    "machine_id":"M03",
+    "inspector_id":"INS-03",
+    "timestamp":"2024-01-15 05:00:00",
+    "inspection_label":"FAIL",
+    "note":"Batch BATCH-20240114-001 on M03 (Night shift). High defect count (14\/129); escalated for review."
+  },
+  {
+    "batch_id":"BATCH-20240115-001",
+    "machine_id":"M02",
+    "inspector_id":"INS-03",
+    "timestamp":"2024-01-16 04:00:00",
+    "inspection_label":"REWORK",
+    "note":"Batch BATCH-20240115-001 on M02 (Night shift). Moderate defects (23\/276); routed to rework."
+  },
+  {
+    "batch_id":"BATCH-20240115-002",
+    "machine_id":"M03",
+    "inspector_id":"INS-01",
+    "timestamp":"2024-01-15 21:00:00",
+    "inspection_label":"FAIL",
+    "note":"Batch BATCH-20240115-002 on M03 (Afternoon shift). High defect count (24\/241); escalated for review."
+  },
+  {
+    "batch_id":"BATCH-20240115-003",
+    "machine_id":"M01",
+    "inspector_id":"INS-06",
+    "timestamp":"2024-01-15 11:00:00",
+    "inspection_label":"REWORK",
+    "note":"Batch BATCH-20240115-003 on M01 (Morning shift). Moderate defects (5\/139); routed to rework."
+  },
+  {
+    "batch_id":"BATCH-20240116-001",
+    "machine_id":"M01",
+    "inspector_id":"INS-06",
+    "timestamp":"2024-01-16 15:00:00",
+    "inspection_label":"PASS",
+    "note":"Batch BATCH-20240116-001 on M01 (Morning shift). Within normal tolerance."
+  },
+  {
+    "batch_id":"BATCH-20240116-002",
+    "machine_id":"M04",
+    "inspector_id":"INS-03",
+    "timestamp":"2024-01-16 12:00:00",
+    "inspection_label":"REWORK",
+    "note":"Batch BATCH-20240116-002 on M04 (Morning shift). Moderate defects (4\/104); routed to rework."
+  },
+  {
+    "batch_id":"BATCH-20240116-003",
+    "machine_id":"M05",
+    "inspector_id":"INS-05",
+    "timestamp":"2024-01-16 18:00:00",
+    "inspection_label":"PASS",
+    "note":"Batch BATCH-20240116-003 on M05 (Afternoon shift). Within normal tolerance."
+  },
+  {
+    "batch_id":"BATCH-20240116-004",
+    "machine_id":"M05",
+    "inspector_id":"INS-04",
+    "timestamp":"2024-01-16 15:00:00",
+    "inspection_label":"REWORK",
+    "note":"Batch BATCH-20240116-004 on M05 (Morning shift). Moderate defects (12\/290); routed to rework."
+  },
+  {
+    "batch_id":"BATCH-20240116-005",
+    "machine_id":"M03",
+    "inspector_id":"INS-04",
+    "timestamp":"2024-01-17 00:00:00",
+    "inspection_label":"FAIL",
+    "note":"Batch BATCH-20240116-005 on M03 (Afternoon shift). Material from LOT-002 (SupplierBeta, grade C). High defect count (25\/256); escalated for review."
+  },
+  {
+    "batch_id":"BATCH-20240117-001",
+    "machine_id":"M01",
+    "inspector_id":"INS-01",
+    "timestamp":"2024-01-17 10:00:00",
+    "inspection_label":"REWORK",
+    "note":"Batch BATCH-20240117-001 on M01 (Morning shift). Material from LOT-002 (SupplierBeta, grade C). Moderate defects (8\/113); routed to rework."
+  },
+  {
+    "batch_id":"BATCH-20240117-002",
+    "machine_id":"M05",
+    "inspector_id":"INS-01",
+    "timestamp":"2024-01-17 21:00:00",
+    "inspection_label":"PASS",
+    "note":"Batch BATCH-20240117-002 on M05 (Afternoon shift). Within normal tolerance."
+  },
+  {
+    "batch_id":"BATCH-20240117-003",
+    "machine_id":"M03",
+    "inspector_id":"INS-06",
+    "timestamp":"2024-01-17 15:00:00",
+    "inspection_label":"FAIL",
+    "note":"Batch BATCH-20240117-003 on M03 (Morning shift). Material from LOT-002 (SupplierBeta, grade C). High defect count (15\/123); escalated for review."
+  },
+  {
+    "batch_id":"BATCH-20240117-004",
+    "machine_id":"M02",
+    "inspector_id":"INS-06",
+    "timestamp":"2024-01-18 06:00:00",
+    "inspection_label":"FAIL",
+    "note":"Batch BATCH-20240117-004 on M02 (Night shift). Material from LOT-002 (SupplierBeta, grade C). High defect count (18\/166); escalated for review."
+  },
+  {
+    "batch_id":"BATCH-20240117-005",
+    "machine_id":"M05",
+    "inspector_id":"INS-02",
+    "timestamp":"2024-01-17 15:00:00",
+    "inspection_label":"PASS",
+    "note":"Batch BATCH-20240117-005 on M05 (Morning shift). Within normal tolerance."
+  },
+  {
+    "batch_id":"BATCH-20240118-001",
+    "machine_id":"M04",
+    "inspector_id":"INS-06",
+    "timestamp":"2024-01-18 12:00:00",
+    "inspection_label":"REWORK",
+    "note":"Batch BATCH-20240118-001 on M04 (Morning shift). Moderate defects (7\/152); routed to rework."
+  },
+  {
+    "batch_id":"BATCH-20240118-002",
+    "machine_id":"M04",
+    "inspector_id":"INS-04",
+    "timestamp":"2024-01-18 12:00:00",
+    "inspection_label":"REWORK",
+    "note":"Batch BATCH-20240118-002 on M04 (Morning shift). Material from LOT-002 (SupplierBeta, grade C). Moderate defects (15\/196); routed to rework."
+  },
+  {
+    "batch_id":"BATCH-20240118-003",
+    "machine_id":"M02",
+    "inspector_id":"INS-06",
+    "timestamp":"2024-01-19 06:00:00",
+    "inspection_label":"REWORK",
+    "note":"Batch BATCH-20240118-003 on M02 (Night shift). Elevated mean temperature observed (101.7 C). Moderate defects (8\/121); routed to rework."
+  },
+  {
+    "batch_id":"BATCH-20240118-004",
+    "machine_id":"M05",
+    "inspector_id":"INS-04",
+    "timestamp":"2024-01-18 11:00:00",
+    "inspection_label":"REWORK",
+    "note":"Batch BATCH-20240118-004 on M05 (Morning shift). Elevated mean temperature observed (100.4 C). Material from LOT-002 (SupplierBeta, grade C). Moderate defects (22\/274); routed to rework."
+  },
+  {
+    "batch_id":"BATCH-20240118-005",
+    "machine_id":"M03",
+    "inspector_id":"INS-02",
+    "timestamp":"2024-01-18 19:00:00",
+    "inspection_label":"FAIL",
+    "note":"Batch BATCH-20240118-005 on M03 (Afternoon shift). High defect count (29\/240); escalated for review."
+  },
+  {
+    "batch_id":"BATCH-20240119-001",
+    "machine_id":"M03",
+    "inspector_id":"INS-03",
+    "timestamp":"2024-01-19 22:00:00",
+    "inspection_label":"REWORK",
+    "note":"Batch BATCH-20240119-001 on M03 (Afternoon shift). Higher vibration levels noted (10.9 mm\/s). Moderate defects (21\/247); routed to rework."
+  },
+  {
+    "batch_id":"BATCH-20240120-001",
+    "machine_id":"M04",
+    "inspector_id":"INS-04",
+    "timestamp":"2024-01-20 22:00:00",
+    "inspection_label":"PASS",
+    "note":"Batch BATCH-20240120-001 on M04 (Afternoon shift). Material from LOT-002 (SupplierBeta, grade C). Within normal tolerance."
+  },
+  {
+    "batch_id":"BATCH-20240120-002",
+    "machine_id":"M04",
+    "inspector_id":"INS-05",
+    "timestamp":"2024-01-21 02:00:00",
+    "inspection_label":"REWORK",
+    "note":"Batch BATCH-20240120-002 on M04 (Night shift). Moderate defects (12\/235); routed to rework."
+  }
+]

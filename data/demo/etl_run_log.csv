@@ -1,0 +1,2 @@
+run_id,started_at,finished_at,duration_sec,rows_in,rows_out,rows_rejected,batches_clean,sensor_gaps_flagged,status
+RUN-20261130-150908-bd5573,2026-11-30 15:09:08,2026-11-30 15:09:14,6.56,15562,15517,45,495,13,SUCCESS

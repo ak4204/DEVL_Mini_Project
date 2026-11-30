@@ -1,0 +1,6 @@
+check_name,records_checked,issues_found,quarantined_rows,status,run_id
+Batch ID Format & Uniqueness,504,9,9,WARN,RUN-20261130-150908-bd5573
+Inspection Labels,500,4,4,WARN,RUN-20261130-150908-bd5573
+Defect Count <= Units Produced,500,7,7,WARN,RUN-20261130-150908-bd5573
+Sensor Ranges,14558,25,25,WARN,RUN-20261130-150908-bd5573
+Missing Sensor Periods (>1h gap or >10% nulls),500,13,0,WARN,RUN-20261130-150908-bd5573

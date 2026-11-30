@@ -1,0 +1,5 @@
+lot_id,supplier,material_grade,moisture_pct,hardness_score
+LOT-001,SupplierAlpha,A,2.1,82
+LOT-002,SupplierBeta,C,5.8,61
+LOT-003,SupplierAlpha,B,3.4,76
+LOT-004,SupplierGamma,B,3.0,79

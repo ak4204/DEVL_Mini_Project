@@ -1,6 +1,6 @@
-from __future__ import annotations
+﻿from __future__ import annotations
 from utils.ui import apply_custom_theme, render_page_header
-"""Page 6: Ranked Associations — statistical ranking, GLM confounding check, evidence CSV."""
+"""Page 6: Ranked Associations â€” statistical ranking, GLM confounding check, evidence CSV."""
 
 
 import pandas as pd
@@ -13,11 +13,11 @@ render_page_header('Ranked Associations', 'Quality telemetry and statistical roo
 render_demo_banner()
 
 st.info(
-    "**Important Statistical Caveat — Observed Association vs. Proven Cause:** "
+    "**Important Statistical Caveat â€” Observed Association vs. Proven Cause:** "
     "The patterns below reflect observed statistical associations in historical batch data "
     "(including binomial GLM adjustment for confounding such as M03 running hotter). "
     "They are **not proven root causes** and require controlled engineering investigation before acting.",
-    icon="⚠️",
+    icon="âš ï¸",
 )
 
 df_all = load_table("batch_analysis")
@@ -108,7 +108,7 @@ st.caption(
 )
 
 st.download_button(
-    label="⬇️ Download evidence CSV",
+    label="â¬‡ï¸ Download evidence CSV",
     data=evidence_df.to_csv(index=False).encode("utf-8"),
     file_name=f"{sel_pattern}.csv",
     mime="text/csv",

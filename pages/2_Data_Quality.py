@@ -1,6 +1,6 @@
-from __future__ import annotations
+﻿from __future__ import annotations
 from utils.ui import apply_custom_theme, render_page_header
-"""Page 2: Data Quality — validation summary, quarantine rows, sensor gaps, ETL log."""
+"""Page 2: Data Quality â€” validation summary, quarantine rows, sensor gaps, ETL log."""
 
 
 import plotly.express as px

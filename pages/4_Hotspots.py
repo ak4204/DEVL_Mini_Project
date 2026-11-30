@@ -1,6 +1,6 @@
-from __future__ import annotations
+﻿from __future__ import annotations
 from utils.ui import apply_custom_theme, render_page_header
-"""Page 4: Hotspots — Machine x Shift weighted heatmap & top-10 combos with min-sample guard."""
+"""Page 4: Hotspots â€” Machine x Shift weighted heatmap & top-10 combos with min-sample guard."""
 
 
 import pandas as pd
@@ -63,7 +63,7 @@ fig_hm = go.Figure(
     )
 )
 fig_hm.update_layout(
-    title=f"Machine × Shift Weighted Defect Rate (min_units ≥ {min_units})",
+    title=f"Machine Ã— Shift Weighted Defect Rate (min_units â‰¥ {min_units})",
     xaxis_title="Shift",
     yaxis_title="Machine",
     height=420,
@@ -71,7 +71,7 @@ fig_hm.update_layout(
 st.plotly_chart(fig_hm, use_container_width=True)
 
 st.divider()
-st.subheader("Top-10 Hotspot Combinations (Machine × Shift × Material Lot)")
+st.subheader("Top-10 Hotspot Combinations (Machine Ã— Shift Ã— Material Lot)")
 combos = compute_weighted_defect_rate(df, ["machine_id", "shift", "material_lot"])
 combos_guarded = (
     combos[combos["total_units"] >= min_units]

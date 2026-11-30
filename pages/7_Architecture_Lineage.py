@@ -1,4 +1,4 @@
-from __future__ import annotations
+﻿from __future__ import annotations
 from utils.ui import apply_custom_theme, render_page_header
 """Page 7: Architecture, Health, Data Lineage & Read-Only SQL Explorer."""
 

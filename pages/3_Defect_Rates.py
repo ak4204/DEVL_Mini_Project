@@ -1,6 +1,6 @@
-from __future__ import annotations
+﻿from __future__ import annotations
 from utils.ui import apply_custom_theme, render_page_header
-"""Page 3: Defect Rates — weighted defect rates with explicit denominators & targets."""
+"""Page 3: Defect Rates â€” weighted defect rates with explicit denominators & targets."""
 
 
 import pandas as pd

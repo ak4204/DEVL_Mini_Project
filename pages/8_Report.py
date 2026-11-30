@@ -1,4 +1,4 @@
-from __future__ import annotations
+﻿from __future__ import annotations
 from utils.ui import apply_custom_theme, render_page_header
 """Page 8: Auto-Generated Defect-Hotspot Report (.md & .pdf export)."""
 
@@ -156,14 +156,14 @@ report_md = _build_markdown_report()
 col_dl1, col_dl2, _ = st.columns([1, 1, 3])
 with col_dl1:
     st.download_button(
-        "⬇️ Download Report (.md)",
+        "â¬‡ï¸ Download Report (.md)",
         data=report_md.encode("utf-8"),
         file_name="defect_hotspot_report.md",
         mime="text/markdown",
     )
 with col_dl2:
     st.download_button(
-        "⬇️ Download Report (.pdf)",
+        "â¬‡ï¸ Download Report (.pdf)",
         data=_build_pdf_bytes(report_md),
         file_name="defect_hotspot_report.pdf",
         mime="application/pdf",

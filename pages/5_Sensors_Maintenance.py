@@ -1,6 +1,6 @@
-from __future__ import annotations
+﻿from __future__ import annotations
 from utils.ui import apply_custom_theme, render_page_header
-"""Page 5: Sensors & Maintenance — rolling sensor trends, maintenance bands, sensor gaps."""
+"""Page 5: Sensors & Maintenance â€” rolling sensor trends, maintenance bands, sensor gaps."""
 
 
 import pandas as pd
@@ -40,7 +40,7 @@ with c1:
             x=m_df["start_time"],
             y=m_df["rolling_24h_mean_temp"],
             mode="lines",
-            name="24h Rolling Mean Temp (°C)",
+            name="24h Rolling Mean Temp (Â°C)",
             line=dict(color="#ff7f0e", width=1.8),
         )
     )
@@ -49,14 +49,14 @@ with c1:
             x=m_df["start_time"],
             y=m_df["rolling_7d_mean_temp"],
             mode="lines",
-            name="7d Rolling Mean Temp (°C)",
+            name="7d Rolling Mean Temp (Â°C)",
             line=dict(color="#d62728", width=2.5),
         )
     )
     fig_temp.update_layout(
-        title=f"{sel_machine} — Rolling Temperature (No Future Leakage)",
+        title=f"{sel_machine} â€” Rolling Temperature (No Future Leakage)",
         xaxis_title="Batch Start Time",
-        yaxis_title="Temperature (°C)",
+        yaxis_title="Temperature (Â°C)",
         height=380,
     )
     st.plotly_chart(fig_temp, use_container_width=True)
@@ -82,7 +82,7 @@ with c2:
         )
     )
     fig_vib.update_layout(
-        title=f"{sel_machine} — Rolling Vibration (No Future Leakage)",
+        title=f"{sel_machine} â€” Rolling Vibration (No Future Leakage)",
         xaxis_title="Batch Start Time",
         yaxis_title="Vibration (mm/s)",
         height=380,

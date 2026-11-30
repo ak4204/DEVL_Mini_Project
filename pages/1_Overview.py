@@ -1,5 +1,5 @@
-from __future__ import annotations
-"""Page 1: Overview — KPI cards, weekly defect trend, and inspection outcomes."""
+﻿from __future__ import annotations
+"""Page 1: Overview â€” KPI cards, weekly defect trend, and inspection outcomes."""
 
 
 import pandas as pd
@@ -14,7 +14,7 @@ apply_custom_theme()
 render_page_header(
     title="Executive Quality Overview",
     subtitle="Real-time plant defect monitoring, production volume, and target variance across all facilities.",
-    icon="📊",
+    icon="ðŸ“Š",
 )
 render_demo_banner()
 

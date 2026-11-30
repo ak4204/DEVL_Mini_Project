@@ -1,5 +1,5 @@
 ﻿from __future__ import annotations
-"""Page 1: Overview â€” KPI cards, weekly defect trend, and inspection outcomes."""
+"""Page 1: Overview — KPI cards, weekly defect trend, and inspection outcomes."""
 
 
 import pandas as pd

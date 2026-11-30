@@ -14,7 +14,7 @@ from analysis.associations import rank_associations
 from etl.features import compute_weighted_defect_rate
 from utils.data_access import load_table, render_demo_banner, render_sidebar_filters
 
-render_page_header('Report', 'Quality telemetry and statistical root-cause exploration.', '??')
+render_page_header('Report', 'Quality telemetry and statistical root-cause exploration.', '🔬')
 render_demo_banner()
 
 df_all = load_table("batch_analysis")

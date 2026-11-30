@@ -1,6 +1,6 @@
 ﻿from __future__ import annotations
 from utils.ui import apply_custom_theme, render_page_header
-"""Page 5: Sensors & Maintenance â€” rolling sensor trends, maintenance bands, sensor gaps."""
+"""Page 5: Sensors & Maintenance — rolling sensor trends, maintenance bands, sensor gaps."""
 
 
 import pandas as pd
@@ -11,7 +11,7 @@ import streamlit as st
 from etl.features import compute_weighted_defect_rate
 from utils.data_access import load_table, render_demo_banner, render_sidebar_filters
 
-render_page_header('Sensors Maintenance', 'Quality telemetry and statistical root-cause exploration.', '??')
+render_page_header('Sensors Maintenance', 'Quality telemetry and statistical root-cause exploration.', '🔬')
 render_demo_banner()
 
 df_all = load_table("batch_analysis")
@@ -54,7 +54,7 @@ with c1:
         )
     )
     fig_temp.update_layout(
-        title=f"{sel_machine} â€” Rolling Temperature (No Future Leakage)",
+        title=f"{sel_machine} — Rolling Temperature (No Future Leakage)",
         xaxis_title="Batch Start Time",
         yaxis_title="Temperature (Â°C)",
         height=380,
@@ -82,7 +82,7 @@ with c2:
         )
     )
     fig_vib.update_layout(
-        title=f"{sel_machine} â€” Rolling Vibration (No Future Leakage)",
+        title=f"{sel_machine} — Rolling Vibration (No Future Leakage)",
         xaxis_title="Batch Start Time",
         yaxis_title="Vibration (mm/s)",
         height=380,

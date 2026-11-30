@@ -71,7 +71,8 @@ def get_health_status() -> Dict[str, Any]:
 
     pg_ok = pg_engine is not None
     mg_ok = mg_client is not None
-    mode = "live" if (pg_ok and mg_ok) else "demo"
+    # If PostgreSQL (our core relational warehouse) is OK, we are live!
+    mode = "live" if pg_ok else "demo"
     return {
         "postgres_ok": pg_ok,
         "postgres_status": "OK" if pg_ok else f"FAIL ({pg_err or 'unavailable'})",

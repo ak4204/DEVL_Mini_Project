@@ -1,7 +1,7 @@
+from __future__ import annotations
 from utils.ui import apply_custom_theme, render_page_header
 """Page 5: Sensors & Maintenance — rolling sensor trends, maintenance bands, sensor gaps."""
 
-from __future__ import annotations
 
 import pandas as pd
 import plotly.express as px
@@ -121,4 +121,5 @@ if sensor_gaps.empty:
     st.success("No sensor gaps recorded.")
 else:
     st.dataframe(sensor_gaps, use_container_width=True, hide_index=True)
+
 

@@ -1,7 +1,7 @@
+from __future__ import annotations
 from utils.ui import apply_custom_theme, render_page_header
 """Page 7: Architecture, Health, Data Lineage & Read-Only SQL Explorer."""
 
-from __future__ import annotations
 
 import pandas as pd
 import streamlit as st
@@ -144,4 +144,5 @@ st.divider()
 st.subheader("PostgreSQL View Definitions")
 for ddl in POSTGRES_VIEWS_SQL:
     st.code(ddl.strip(), language="sql")
+
 

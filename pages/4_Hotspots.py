@@ -1,7 +1,7 @@
+from __future__ import annotations
 from utils.ui import apply_custom_theme, render_page_header
 """Page 4: Hotspots — Machine x Shift weighted heatmap & top-10 combos with min-sample guard."""
 
-from __future__ import annotations
 
 import pandas as pd
 import plotly.graph_objects as go
@@ -83,4 +83,5 @@ if combos_guarded.empty:
     st.info(f"No combinations meet the minimum threshold of {min_units} units.")
 else:
     st.dataframe(combos_guarded, use_container_width=True, hide_index=True)
+
 

@@ -1,6 +1,6 @@
+from __future__ import annotations
 """Page 1: Overview — KPI cards, weekly defect trend, and inspection outcomes."""
 
-from __future__ import annotations
 
 import pandas as pd
 import plotly.express as px
@@ -168,3 +168,4 @@ with col_r:
         margin=dict(l=10, r=10, t=40, b=10),
     )
     st.plotly_chart(fig_prod, use_container_width=True)
+

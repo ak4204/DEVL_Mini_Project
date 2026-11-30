@@ -1,7 +1,7 @@
+from __future__ import annotations
 from utils.ui import apply_custom_theme, render_page_header
 """Page 8: Auto-Generated Defect-Hotspot Report (.md & .pdf export)."""
 
-from __future__ import annotations
 
 import datetime
 from typing import List
@@ -171,4 +171,5 @@ with col_dl2:
 
 st.divider()
 st.markdown(report_md)
+
 

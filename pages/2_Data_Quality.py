@@ -1,7 +1,7 @@
+from __future__ import annotations
 from utils.ui import apply_custom_theme, render_page_header
 """Page 2: Data Quality — validation summary, quarantine rows, sensor gaps, ETL log."""
 
-from __future__ import annotations
 
 import plotly.express as px
 import streamlit as st
@@ -76,4 +76,5 @@ if etl_log.empty:
     st.info("No ETL run log entries found.")
 else:
     st.dataframe(etl_log, use_container_width=True, hide_index=True)
+
 

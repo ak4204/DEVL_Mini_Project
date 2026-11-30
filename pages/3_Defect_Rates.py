@@ -1,7 +1,7 @@
+from __future__ import annotations
 from utils.ui import apply_custom_theme, render_page_header
 """Page 3: Defect Rates — weighted defect rates with explicit denominators & targets."""
 
-from __future__ import annotations
 
 import pandas as pd
 import plotly.express as px
@@ -131,4 +131,5 @@ with tabs[4]:
     fig.update_layout(yaxis_tickformat=".1%")
     st.plotly_chart(fig, use_container_width=True)
     st.dataframe(t_week, use_container_width=True, hide_index=True)
+
 

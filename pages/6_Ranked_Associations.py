@@ -1,7 +1,7 @@
+from __future__ import annotations
 from utils.ui import apply_custom_theme, render_page_header
 """Page 6: Ranked Associations — statistical ranking, GLM confounding check, evidence CSV."""
 
-from __future__ import annotations
 
 import pandas as pd
 import streamlit as st
@@ -115,4 +115,5 @@ st.download_button(
 )
 
 st.dataframe(evidence_df, use_container_width=True, hide_index=True, height=350)
+
 

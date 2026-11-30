@@ -14,7 +14,7 @@ apply_custom_theme()
 render_page_header(
     title="Executive Quality Overview",
     subtitle="Real-time plant defect monitoring, production volume, and target variance across all facilities.",
-    icon="ðŸ“Š",
+    
 )
 render_demo_banner()
 

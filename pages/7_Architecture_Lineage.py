@@ -15,7 +15,7 @@ from utils.data_access import (
     render_demo_banner,
 )
 
-render_page_header('Architecture Lineage', 'Quality telemetry and statistical root-cause exploration.', '???')
+render_page_header('', '')
 health = render_demo_banner()
 
 # /health indicator panel

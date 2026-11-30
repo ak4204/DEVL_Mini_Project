@@ -9,7 +9,7 @@ import streamlit as st
 from analysis.associations import rank_associations
 from utils.data_access import load_table, render_demo_banner, render_sidebar_filters
 
-render_page_header('Ranked Associations', 'Quality telemetry and statistical root-cause exploration.', '🔬')
+render_page_header('', '')
 render_demo_banner()
 
 st.info(
@@ -17,7 +17,7 @@ st.info(
     "The patterns below reflect observed statistical associations in historical batch data "
     "(including binomial GLM adjustment for confounding such as M03 running hotter). "
     "They are **not proven root causes** and require controlled engineering investigation before acting.",
-    icon="⚠️",
+    
 )
 
 df_all = load_table("batch_analysis")

@@ -8,7 +8,7 @@ import streamlit as st
 
 from utils.data_access import load_table, render_demo_banner
 
-render_page_header('Data Quality', 'Quality telemetry and statistical root-cause exploration.', '???')
+render_page_header('', '')
 render_demo_banner()
 
 val_sum = load_table("validation_summary")

@@ -101,13 +101,14 @@ def apply_custom_theme():
     """Inject custom modern dark CSS."""
     st.markdown(CUSTOM_CSS, unsafe_allow_html=True)
 
-def render_page_header(title: str, subtitle: str, icon: str = "🏭"):
+def render_page_header(title: str, subtitle: str, icon: str = ""):
     """Render a polished hero header."""
     apply_custom_theme()
+    icon_html = f"{icon} " if icon else ""
     st.markdown(
         f"""
         <div class="page-header">
-            <h1 class="page-title">{icon} {title}</h1>
+            <h1 class="page-title">{icon_html}{title}</h1>
             <p class="page-subtitle">{subtitle}</p>
         </div>
         """,

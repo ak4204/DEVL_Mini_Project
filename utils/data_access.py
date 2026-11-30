@@ -25,7 +25,7 @@ FORBIDDEN_SQL_PATTERN = re.compile(
 )
 
 
-@st.cache_resource(show_spinner=False)
+@st.cache_resource(show_spinner=False, ttl=3600)
 def get_cached_postgres_engine(postgres_url: str) -> Tuple[Optional[Engine], Optional[str]]:
     """Create and cache a SQLAlchemy engine with pool_pre_ping and 1 retry."""
     if not postgres_url or "<" in postgres_url:
@@ -35,7 +35,7 @@ def get_cached_postgres_engine(postgres_url: str) -> Tuple[Optional[Engine], Opt
         postgres_url,
         pool_pre_ping=True,
         pool_recycle=300,
-        connect_args={"connect_timeout": 15},
+        connect_args={"connect_timeout": 5},
     )
     last_err: Optional[Exception] = None
     for attempt in range(2):
@@ -46,32 +46,32 @@ def get_cached_postgres_engine(postgres_url: str) -> Tuple[Optional[Engine], Opt
         except Exception as exc:
             last_err = exc
             if attempt == 0:
-                time.sleep(1.5)
+                time.sleep(0.5)
     return None, str(last_err)
 
 
-@st.cache_resource(show_spinner=False)
+@st.cache_resource(show_spinner=False, ttl=3600)
 def get_cached_mongo_client(mongo_uri: str) -> Tuple[Optional[MongoClient], Optional[str]]:
-    """Create and cache a MongoClient with 8s serverSelectionTimeoutMS."""
+    """Create and cache a MongoClient with 2s serverSelectionTimeoutMS."""
     if not mongo_uri or "<" in mongo_uri:
         return None, "MONGO_URI not configured"
     try:
-        client = MongoClient(mongo_uri, serverSelectionTimeoutMS=8000)
+        client = MongoClient(mongo_uri, serverSelectionTimeoutMS=2000)
         client.admin.command("ping")
         return client, None
     except Exception as exc:
         return None, str(exc)
 
 
+@st.cache_data(ttl=3600, show_spinner=False)
 def get_health_status() -> Dict[str, Any]:
-    """Return live health status for Postgres, Mongo, and overall mode."""
+    """Return cached live health status for Postgres, Mongo, and overall mode."""
     cfg = load_config()
     pg_engine, pg_err = get_cached_postgres_engine(cfg.postgres_url)
     mg_client, mg_err = get_cached_mongo_client(cfg.mongo_uri)
 
     pg_ok = pg_engine is not None
     mg_ok = mg_client is not None
-    # If PostgreSQL (our core relational warehouse) is OK, we are live!
     mode = "live" if pg_ok else "demo"
     return {
         "postgres_ok": pg_ok,

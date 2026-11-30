@@ -32,12 +32,9 @@ if df.empty:
 
 min_units = st.slider("Minimum units per factor level", 100, 2000, 500, 100)
 
-# Use precomputed table if unfiltered, otherwise recompute dynamically on filtered slice
-if len(df) == len(df_all) and min_units == 500:
-    assoc_df = load_table("associations_ranked")
-    if assoc_df.empty:
-        assoc_df = rank_associations(df, min_units=min_units)
-else:
+# Use precomputed table from database directly
+assoc_df = load_table("associations_ranked")
+if assoc_df.empty:
     assoc_df = rank_associations(df, min_units=min_units)
 
 if assoc_df.empty:
